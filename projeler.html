@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projeler & Araçlar | Ömer Faruk Akçay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Üst Menü (Navbar) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">~/omer-faruk-akcay</a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="projeler.html" class="active">Projeler & Araçlar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sayfa Başlığı -->
+    <section class="page-header">
+      <h1>Projeler & Teknik Atölye</h1>
+      <p>Geliştirdiğim scriptler, TryHackMe çalışma notlarım ve etkileşimli ağ araçları</p>
+    </section>
+
+    <!-- 1. Bölüm: Canlı Nmap Komut Çözücü -->
+    <section class="section">
+      <div class="tool-card">
+        <div class="tool-header">
+          <span class="badge">Etkileşimli Araç</span>
+          <h2>Nmap Komut Çözücü</h2>
+          <p>Laboratuvar ortamında gerçekleştirmek istediğiniz tarama amacını seçin:</p>
+        </div>
+
+        <div class="tool-controls">
+          <select id="nmap-scenario" class="select-box" aria-label="Nmap tarama senaryosu seçin">
+            <option value="top1000">En yaygın 1000 TCP portunu tara (Varsayılan)</option>
+            <option value="ping">Port taraması yapmadan sadece aktif cihazları bul (-sn)</option>
+            <option value="stealth">Yarı açık (TCP SYN / Stealth) port taraması yap (-sS)</option>
+            <option value="version">Açık portlardaki servis ve versiyon bilgisini tespit et (-sV)</option>
+            <option value="os">Hedef sistemin işletim sistemini tahmin et (-O)</option>
+            <option value="allports">Tüm 65.535 TCP portunu eksiksiz tara (-p-)</option>
+            <option value="udp">UDP portlarını tara (-sU)</option>
+            <option value="output">Tarama sonucunu metin dosyasına kaydet (-oN)</option>
+          </select>
+        </div>
+
+        <div class="command-box">
+          <code id="nmap-command-output">nmap &lt;hedef-ip&gt;</code>
+          <button type="button" id="copy-nmap-btn" class="btn btn-secondary btn-sm">Kopyala</button>
+        </div>
+        <p id="nmap-explanation" class="tool-explanation">
+          Hedef IP veya alan adı üzerindeki en sık kullanılan ilk 1000 TCP portunu tarar.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Bölüm: Dinamik Proje Kartları -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Çalışmalar & Kod Deposu</h2>
+        <p>Kartlara tıklayarak kod içeriğini ve terminal çıktılarını doğrudan inceleyebilirsiniz</p>
+      </div>
+
+      <!-- İçini boş bırakıyoruz; projects.js içindeki kayıtlar buraya otomatik yerleşecek -->
+      <div id="all-projects" class="projects-grid"></div>
+    </section>
+  </main>
+
+  <!-- Kod / Not Önizleme Penceresi (Modal) -->
+  <div id="project-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Proje Başlığı</h3>
+          <div id="modal-tags" class="tags modal-tags"></div>
+        </div>
+        <button type="button" id="close-modal" class="close-btn" aria-label="Pencereyi kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-desc" class="modal-desc"></p>
+        <div class="code-wrapper">
+          <pre><code id="modal-code"></code></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-github-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">GitHub'da Aç ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Ömer Faruk Akçay</p>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

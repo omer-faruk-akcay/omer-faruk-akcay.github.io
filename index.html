@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ömer Faruk Akçay | Junior SOC & NOC Adayı</title>
+  <!-- Sade ve okunabilir yazı tipleri (Inter + Terminal için JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Üst Menü (Navbar) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">~/omer-faruk-akcay</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="projeler.html">Projeler & Araçlar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Bölüm: Giriş ve Etkileşimli Mini Terminal -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">Çalışmaya Açık • SOC L1 / NOC / IT Destek</span>
+        <h1>Ömer Faruk Akçay</h1>
+        <p class="subtitle">Bilgisayar Programcılığı Mezunu | Junior SOC Analyst & NOC Adayı</p>
+        <p class="description">
+          Işık Üniversitesi Bilgisayar Programcılığı mezuniyetimle kazandığım yazılım ve sistem temelini; ağ analizi,
+          Linux komut satırı, Nmap ve Python pratikleriyle SOC (L1) ve NOC operasyonlarına hazırlıyorum.
+        </p>
+        <div class="hero-buttons">
+          <a href="projeler.html" class="btn btn-primary">Projeler & Araçlar</a>
+          <a href="https://github.com/omer-faruk-akcay" target="_blank" rel="noopener"
+            class="btn btn-secondary">GitHub</a>
+          <a href="https://www.linkedin.com/in/omerfaruk-akcay" target="_blank" rel="noopener"
+            class="btn btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- Sağ Taraftaki Mini Terminal Kartı -->
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="terminal-title">omer@kali: ~</span>
+        </div>
+        <div class="terminal-body" id="terminal-output">
+          <p class="prompt">$ ./tanitim.sh</p>
+          <p class="output">Bilgi almak için aşağıdaki komutlardan birine tıklayın:</p>
+        </div>
+        <div class="terminal-commands">
+          <button type="button" class="cmd-btn" data-cmd="whoami">whoami</button>
+          <button type="button" class="cmd-btn" data-cmd="egitim">egitim</button>
+          <button type="button" class="cmd-btn" data-cmd="odak">odak</button>
+          <button type="button" class="cmd-btn" data-cmd="iletisim">iletisim</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bölüm: Öne Çıkan Çalışmalar (Dinamik Alan) -->
+    <section class="section" id="calismalar">
+      <div class="section-header">
+        <h2>Öne Çıkan Çalışmalar</h2>
+        <p>GitHub üzerinde dokümante ettiğim güncel lab notları ve araçlar</p>
+      </div>
+
+      <!-- Burası boş kalacak; projects.js içindeki kayıtlar JS ile otomatik buraya basılacak -->
+      <div id="featured-projects" class="projects-grid"></div>
+
+      <div class="section-footer">
+        <a href="projeler.html" class="btn btn-secondary">Tüm Projeleri ve Nmap Çözücüyü İncele →</a>
+      </div>
+    </section>
+
+    <!-- 3. Bölüm: Teknik Altyapı (Yüzdelik bar yok, sade etiketler) -->
+    <section class="section" id="yetenekler">
+      <div class="section-header">
+        <h2>Teknik Altyapı</h2>
+        <p>Üniversite eğitimimde temelini aldığım ve güncel siber güvenlik çalışmalarımda aktif kullandığım teknolojiler
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Ağ & Siber Güvenlik</h3>
+          <div class="tags">
+            <span>TCP/IP</span>
+            <span>OSI Modeli</span>
+            <span>Nmap</span>
+            <span>Linux CLI</span>
+            <span>Temel Log Analizi</span>
+            <span>SIEM Kavramları</span>
+            <span>IoT Temelleri</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Programlama & Web</h3>
+          <div class="tags">
+            <span>Python</span>
+            <span>C</span>
+            <span>C#</span>
+            <span>JavaScript</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Veritabanı & Ortam</h3>
+          <div class="tags">
+            <span>PostgreSQL</span>
+            <span>Git & GitHub</span>
+            <span>Kali Linux (VM)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bölüm: İletişim -->
+    <section class="section contact-section" id="iletisim">
+      <h2>İletişim</h2>
+      <p>Vardiyalı veya tam zamanlı SOC Analyst (L1), NOC ve IT Destek pozisyonları için ulaşabilirsiniz.</p>
+      <div class="contact-actions">
+        <!-- data-email kısmına kendi gerçek e-posta adresini yazmalısın -->
+        <button type="button" id="copy-email-btn" class="btn btn-primary" data-email="farukakcy67@gmail.com">
+          E-posta Adresini Kopyala
+        </button>
+        <a href="https://www.linkedin.com/in/omerfaruk-akcay" target="_blank" rel="noopener"
+          class="btn btn-secondary">LinkedIn Mesaj</a>
+        <a href="https://github.com/omer-faruk-akcay" target="_blank" rel="noopener" class="btn btn-secondary">GitHub
+          Profili</a>
+      </div>
+      <span id="copy-feedback" class="copy-feedback"></span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Ömer Faruk Akçay</p>
+    </div>
+  </footer>
+
+  <!-- Önce veri dosyasını, sonra onu ekrana çizecek ana JS dosyasını yüklüyoruz -->
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
